@@ -7,6 +7,7 @@ CANVAS_WIDTH = 500
 CANVAS_HEIGHT = 500
 
 GRAPH_COLOR = "#FF0000"
+PEN_THICKNESS = 4
 
 x_min, x_max = -10, 10
 y_min, y_max = -1.5, 1.5
@@ -95,12 +96,19 @@ def draw_graph(
                 py1,
                 px2,
                 py2,
-                fill=GRAPH_COLOR
+                fill=GRAPH_COLOR,
+                width=PEN_THICKNESS
             )
             x = x_next
         except ZeroDivisionError:
             x = x + step
             continue
+    canvas.create_text(
+        120,
+        75,
+        text="y = sin(x) * sqrt( (x+3) / (x-3) )",
+        fill=GRAPH_COLOR
+    )
 
 def calculate(
     f: Callable[[float], float],
