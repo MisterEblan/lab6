@@ -110,33 +110,48 @@ def draw_graph(
         fill=GRAPH_COLOR
     )
 
-def calculate(
-    f: Callable[[float], float],
-    root: tk.Tk,
-    entry: tk.Entry,
-) -> None:
+def calculate() -> None:
     try:
         x = float(entry.get())
 
         result = f(x)
 
         result_window = tk.Toplevel(root)
-        result_window.title("Результат")
+        result_window.title("Result")
         result_window.geometry("300x100")
 
-        label_result = tk.Label(result_window, text=f"Результат: {result}")
+        label_result = tk.Label(
+            result_window,
+            text=f"Result: {result}"
+        )
         label_result.pack()
 
     except ZeroDivisionError as err:
         messagebox.showerror(str(err))
 
-def main():
+if __name__ == "__main__":
     draw_axes(canvas)
     draw_graph(f, canvas)
-    label = tk.Label(root, text="Введите число:")
-    label.pack(pady=10)
+
+    frame = tk.Frame(root)
+    frame.pack(pady=10)
+
+    tk.Label(
+        frame,
+        text="Enter x:"
+    ).pack(side="left", padx=5)
+    entry = tk.Entry(frame, width=15)
+    entry.pack(side="left", padx=5)
+
+    btn = tk.Button(
+        frame,
+        text="Calculate",
+        command=calculate
+    )
+    btn.pack(side="left", padx=5)
+
+    label = tk.Label(frame, text="Result:")
+    label.pack(side="left", padx=5)
 
     root.mainloop()
 
-if __name__ == "__main__":
-    main()
